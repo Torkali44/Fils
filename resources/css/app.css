@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; font-size: 17.5px; }
+  @media (min-width: 768px) { html { font-size: 18px; } }
+  body { @apply bg-fils-cream text-fils-ink font-sans antialiased; }
+  [x-cloak] { display: none !important; }
+  ::selection { @apply bg-fils-gold/40; }
+}
+
+@layer components {
+  .container-x { @apply max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-10; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-fils-green px-6 py-3 text-base font-semibold text-white transition hover:bg-fils-green2 hover:-translate-y-0.5 active:translate-y-0 shadow-gold; }
+  .btn-gold    { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-fils-gold px-6 py-3 text-base font-semibold text-fils-green transition hover:bg-fils-gold2 hover:-translate-y-0.5 active:translate-y-0; }
+  .btn-ghost   { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-fils-green/20 px-6 py-3 text-base font-semibold text-fils-green hover:bg-fils-green/5 transition; }
+  .card        { @apply rounded-2xl bg-white border border-fils-green/10 shadow-sm hover:shadow-xl transition duration-300; }
+  .chip        { @apply inline-flex items-center gap-1 rounded-full bg-fils-gold/15 text-fils-green px-3.5 py-1.5 text-sm font-semibold; }
+  .input       { @apply w-full rounded-xl border-fils-green/20 py-2.5 text-base focus:border-fils-gold focus:ring-fils-gold/30; }
+  .label       { @apply block mb-1.5 text-base font-semibold text-fils-green; }
+  .section-title { @apply font-display text-4xl md:text-5xl text-fils-green; }
+  .link-underline { @apply relative after:absolute after:right-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-fils-gold after:transition-all hover:after:w-full; }
+  .pattern-dots { background-image: radial-gradient(rgba(201,164,76,0.14) 1px, transparent 1px); background-size: 22px 22px; }
+}

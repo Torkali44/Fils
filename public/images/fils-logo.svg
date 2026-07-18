@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="fils">
+  <defs>
+    <path id="fils-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#0E3A2A"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A44C" stroke-width="1.2" opacity="0.55"/>
+  <text fill="#C9A44C" font-family="Georgia,'Times New Roman',serif" font-size="15.5" letter-spacing="2.5" font-weight="600">
+    <textPath href="#fils-ring" startOffset="6%">MEDALS · BANKNOTES · COINS · ANTIQUES · STAMPS ·</textPath>
+  </text>
+  <text x="100" y="122" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display',Georgia,serif" font-size="72" font-style="italic" font-weight="700">fils</text>
+</svg>
