@@ -88,11 +88,27 @@ class DemoSeeder extends Seeder
                         ]
                     );
 
+                    // Prefer real photo pool when available; fall back to decorative SVG.
                     if ($coin->images()->count() === 0) {
-                        foreach (['الوجه', 'الظهر'] as $i => $side) {
-                            $path = 'coins/' . $slug . '-' . $i . '.svg';
-                            Storage::disk('public')->put($path, $this->noteSvg($denomName, $country->name_ar, $currency, $catSlug, $side, $year));
-                            CoinImage::create(['coin_id' => $coin->id, 'path' => $path, 'caption' => $side, 'sort' => $i]);
+                        $poolDir = storage_path('app/public/coins/_pool');
+                        $pool = is_dir($poolDir)
+                            ? collect(glob($poolDir . DIRECTORY_SEPARATOR . 'img-*.{jpg,png,webp}', GLOB_BRACE) ?: [])->values()
+                            : collect();
+
+                        if ($pool->count() >= 1) {
+                            foreach (['الوجه', 'الظهر'] as $i => $side) {
+                                $src = $pool[($coin->id + $i) % $pool->count()];
+                                $ext = pathinfo($src, PATHINFO_EXTENSION) ?: 'jpg';
+                                $rel = 'coins/' . $slug . '-' . ($i === 0 ? 'obverse' : 'reverse') . '.' . $ext;
+                                @copy($src, storage_path('app/public/' . $rel));
+                                CoinImage::create(['coin_id' => $coin->id, 'path' => $rel, 'caption' => $side, 'sort' => $i]);
+                            }
+                        } else {
+                            foreach (['الوجه', 'الظهر'] as $i => $side) {
+                                $path = 'coins/' . $slug . '-' . $i . '.svg';
+                                Storage::disk('public')->put($path, $this->noteSvg($denomName, $country->name_ar, $currency, $catSlug, $side, $year));
+                                CoinImage::create(['coin_id' => $coin->id, 'path' => $path, 'caption' => $side, 'sort' => $i]);
+                            }
                         }
                     }
                 }

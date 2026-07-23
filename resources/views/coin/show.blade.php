@@ -13,21 +13,21 @@
         $coin->title_ar => null,
     ]])
 
-    <div class="grid md:grid-cols-2 gap-8">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-10">
         {{-- Gallery --}}
         <div>
-            <div class="card overflow-hidden aspect-[4/3] flex items-center justify-center bg-fils-cream">
+            <div class="card overflow-hidden aspect-[4/3] flex items-center justify-center bg-gradient-to-br from-fils-cream via-white to-fils-green/5 shadow-lg">
                 @if($images->isNotEmpty())
-                    <img :src="main" class="w-full h-full object-contain" alt="{{ $coin->title_ar }}">
+                    <img :src="main" class="w-full h-full object-contain p-3 md:p-5 transition duration-300" alt="{{ $coin->title_ar }}">
                 @else
                     <div class="text-fils-green/25 text-7xl">🪙</div>
                 @endif
             </div>
             @if($images->count() > 1)
-                <div class="mt-3 grid grid-cols-5 gap-2">
+                <div class="mt-3 grid grid-cols-4 sm:grid-cols-5 gap-2.5">
                     @foreach($images as $img)
-                        <button @click="main='{{ $img }}'" :class="main==='{{ $img }}' ? 'ring-2 ring-fils-gold' : ''" class="card overflow-hidden aspect-square">
-                            <img src="{{ $img }}" class="w-full h-full object-cover">
+                        <button type="button" @click="main='{{ $img }}'" :class="main==='{{ $img }}' ? 'ring-2 ring-fils-gold scale-[1.02]' : 'opacity-80 hover:opacity-100'" class="card overflow-hidden aspect-square transition">
+                            <img src="{{ $img }}" class="w-full h-full object-cover" alt="">
                         </button>
                     @endforeach
                 </div>

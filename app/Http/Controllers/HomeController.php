@@ -12,8 +12,8 @@ class HomeController extends Controller {
     public function index() {
         $banners    = Banner::active()->get();
         $categories = Category::where('is_active', true)->orderBy('sort')->withCount('coins')->get();
-        $featured   = Coin::published()->latest()->take(8)->with('images','country','denomination')->get();
-        $forSale    = Coin::published()->forSale()->latest()->take(8)->with('images','country')->get();
+        $featured   = Coin::published()->latest()->take(8)->with('images','country','denomination','category')->get();
+        $forSale    = Coin::published()->forSale()->latest()->take(8)->with('images','country','denomination','category')->get();
 
         $stats = [
             'coins'      => Coin::published()->count(),
